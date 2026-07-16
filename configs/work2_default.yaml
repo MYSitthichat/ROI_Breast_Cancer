@@ -1,0 +1,43 @@
+project_name: work2_roi_guided_cbis_mass
+random_seed: 42
+
+# Recommended experiment plan (RTX 3080): ~13-14 train runs
+# 1) LR lock on EffB0 ROI@224 (3 LRs) -> pick best val loss
+# 2) ROI size ablation x4
+# 3) ROI baselines x3 (skip EffB0 if same size as winner)
+# 4) E1, E3, E4 (E2 = ROI winner)
+# 5) Independent test once (Phase 3) — do not use test during 1-4
+
+split:
+  train_ratio: 0.80
+  val_ratio: 0.10
+  test_ratio: 0.10
+  group_key: patient_id
+
+full_image_size: 448
+roi_sizes: [224, 299, 448, 598]
+
+training:
+  optimizer: adam
+  loss: bce
+  # Default batch for ROI<=299 on RTX 3080 10GB; override per size in run script
+  batch_size: 16
+  learning_rate_candidates: [1.0e-3, 1.0e-4, 1.0e-5]
+  early_stopping_patience: 10
+  max_epochs: 50
+  num_workers: 4
+  # Suggested batch sizes on RTX 3080 (10GB); lower if OOM
+  batch_size_by_roi:
+    224: 32
+    299: 24
+    448: 16
+    598: 8
+  batch_size_dual_224: 16
+  batch_size_full_448: 16
+
+backbone_e1_e4: efficientnet_b0
+baseline_backbones:
+  - resnet50
+  - densenet121
+  - efficientnet_b0
+  - mobilenet_v2

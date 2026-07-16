@@ -1,0 +1,14 @@
+# Paths relative to 2_ROI/ directory
+project_name: work2_roi_guided_cbis_mass
+
+cbis_root: ../data/CBIS-DDSM/cbis-ddsm-breast-cancer-image-dataset/versions/1
+cbis_csv_dir: csv
+cbis_jpeg_dir: jpeg
+cbis_dicom_info: csv/dicom_info.csv
+cbis_mass_train_csv: csv/mass_case_description_train_set.csv
+cbis_mass_test_csv: csv/mass_case_description_test_set.csv
+
+metadata_dir: metadata
+splits_dir: splits
+logs_dir: logs
+results_dir: results

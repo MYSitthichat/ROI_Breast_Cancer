@@ -1,0 +1,29 @@
+# Only source code is tracked in this repo (code/, configs/, requirements.txt).
+# Everything else (paper drafts, docs, dataset metadata, results, logs) is excluded.
+/*
+!/.gitignore
+!/README.md
+!/LICENSE
+!/code/
+!/configs/
+!/requirements.txt
+
+# Build/cache artifacts inside code/
+__pycache__/
+*.pyc
+*.pyo
+
+# No markdown docs/notes inside the source tree either
+code/*.md
+code/**/*.md
+
+# Safety net for any dataset/checkpoint/large binary that might land under code/ or configs/
+*.ckpt
+*.pt
+*.pth
+*.csv
+*.npz
+*.npy
+*.rar
+*.zip
+*.pdf

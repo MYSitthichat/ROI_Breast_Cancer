@@ -1,0 +1,17 @@
+# Locked after validation sweeps on RTX 3080 — filled from completed A→E run.
+# Independent test has already been run; do not re-tune from test metrics.
+
+locked: true
+random_seed: 42
+best_lr: 1.0e-4
+best_roi_size: 224
+selection_rule: >
+  LR: lowest best_val_loss on EffB0 ROI@224
+  (1e-4: 0.4621 < 1e-3: 0.4668 < 1e-5: 0.4765);
+  ROI size: highest val AUC then MCC then Sensitivity
+  (224: AUC 0.8862 > 598/299/448).
+locked_at_utc: "2026-07-15T00:00:00+00:00"
+notes: |
+  Synced from results after full A→E on RTX 3080.
+  All main runs use lr=1e-4 and roi_size=224.
+  Proposed model = E4 by architecture (not cherry-picked by test AUC).
